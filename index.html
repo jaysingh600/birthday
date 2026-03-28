@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 🎉</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="birthday-container">
+
+        <!-- Background Lights -->
+        <div class="light-effect left"></div>
+        <div class="light-effect right"></div>
+
+        <!-- 🎂 CARD -->
+        <div class="card">
+
+            <!-- 🔥 Image Slider -->
+            <div class="image-slider">
+
+                <div class="slide active">
+                    <img src="pic4.jpeg" class="bg-img" alt="Birthday Image 1" loading="lazy">
+                </div>
+
+                <div class="slide">
+                    <img src="pic3.jpeg" class="bg-img" alt="Birthday Image 2" loading="lazy">
+                </div>
+
+                <div class="slide">
+                    <img src="pic1.jpeg" class="bg-img" alt="Birthday Image 3" loading="lazy">
+                </div>
+
+                 <div class="slide">
+                    <img src="pic2.jpeg" class="bg-img" alt="Birthday Image 3" loading="lazy">
+                </div>
+
+            </div>
+
+            <!-- 🔥 Overlay Content -->
+            <div class="overlay">
+                <div class="overlay-content">
+
+                    <h1 class="title">Happy Birthday! 🎉</h1>
+
+                    <p class="message">
+                        Wishing you a day filled with love, laughter, and endless joy ✨
+                    </p>
+
+                    <button id="celebrateBtn" class="btn">
+                        Celebrate 🎉
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <audio id="birthdaySong" src="audio.mpeg" autoplay muted loop></audio>
+
+    <!-- 🎊 Canvas Effect -->
+    <canvas id="canvas"></canvas>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>

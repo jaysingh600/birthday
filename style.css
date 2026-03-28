@@ -1,0 +1,179 @@
+:root {
+    --primary-glow: #ff0080;
+    --secondary-glow: #7928ca;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 🔥 Background Lights */
+.light-effect {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    animation: pulse 6s infinite alternate;
+}
+
+.left { 
+    background: var(--primary-glow); 
+    top: 10%; 
+    left: -50px; 
+}
+
+.right { 
+    background: var(--secondary-glow); 
+    bottom: 10%; 
+    right: -50px; 
+    animation-delay: 3s; 
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.3; }
+    to { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* 🔥 Container Center */
+.birthday-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 CARD (NOW IMAGE BACKGROUND) */
+.card {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 400px;
+    height: 500px; /* 🔥 important */
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🔥 FULL BACKGROUND SLIDER */
+.image-slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* 🔥 IMAGE FULL COVER */
+.bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 🔥 DARK OVERLAY */
+.image-slider::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+}
+
+/* 🔥 CONTENT OVER IMAGE */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    z-index: 2;
+}
+
+/* 🔥 TEXT */
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.message {
+    color: #eee;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* 🔥 BUTTON */
+.btn {
+    background: linear-gradient(45deg, #ff0080, #7928ca);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* 🔥 CANVAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: none;
+    pointer-events: none;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+    .card {
+        height: 450px;
+    }
+    .title {
+        font-size: 2.2rem;
+    }
+}
